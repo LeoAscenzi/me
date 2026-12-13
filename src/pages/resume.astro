@@ -1,6 +1,6 @@
 ---
 import ConnectedPage from "../layouts/ConnectedPage.astro";
-import ResumeInfoBox from "../components/resume/ResumeInfoBox.astro";
+import ResumeSection from "../components/resume/ResumeSection.astro";
 const education = Object.values(import.meta.glob('./education/**.md', { eager: true }));
 const experiences = Object.values(import.meta.glob('./resume/**.md', { eager: true }));
 
@@ -10,31 +10,7 @@ const experiences = Object.values(import.meta.glob('./resume/**.md', { eager: tr
         <h2 class="mt-4 text-xl">Education</h2>
         <div class="grid col-start-2 justify-self-end bg-violet-400 rounded-md px-4 h-10 items-center"><a class="text-center text-white font-medium text-sm" href="/resume.pdf">VIEW PDF</a></div>
     </div>
-    <div class="grid col-span-full my-3">
-        {education.map(job => 
-            <ResumeInfoBox 
-                company={job.frontmatter.company} 
-                job_title={job.frontmatter.job_title} 
-                dates={job.frontmatter.dates} 
-                location={job.frontmatter.location} 
-                description={job.compiledContent()} 
-                image={job.frontmatter.image} 
-                imageLink={job.frontmatter.imageLink}
-            />
-        )}
-    </div>
+    <ResumeSection entries={education} />
     <h2 class="text-xl">Experience</h2>
-    <div class="grid col-span-full my-3">
-        {experiences.map(job => 
-            <ResumeInfoBox 
-                company={job.frontmatter.company} 
-                job_title={job.frontmatter.job_title} 
-                dates={job.frontmatter.dates} 
-                location={job.frontmatter.location} 
-                description={job.compiledContent()} 
-                image={job.frontmatter.image} 
-                imageLink={job.frontmatter.imageLink}
-            />
-        )}
-    </div>
+    <ResumeSection entries={experiences} />
 </ConnectedPage>

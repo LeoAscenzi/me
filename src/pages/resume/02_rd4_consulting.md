@@ -1,9 +1,9 @@
 ---
 company: 'RD4 Consulting'
 job_title: 'Senior Software Consultant'
-dates: 'April 2024 - Present'
+dates: 'April 2024 - July 2026'
 location: 'Remote'
-image: 'https://rd4.s3.us-east-1.amazonaws.com/logos/rd4_logo.png'
+image: 'rd4-icon.png'
 imageLink: 'https://www.rd4consulting.com'
 ---
 **[Raytheon Windchill PLM Project](/projects/raytheon)**

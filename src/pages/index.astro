@@ -1,9 +1,11 @@
 ---
+import SkeletonImage from "../components/SkeletonImage.astro";
+import profileImage from "../assets/profile-image.jpg";
 import ConnectedPage from "../layouts/ConnectedPage.astro";
 ---
 <ConnectedPage title="About Me">
-	<div class="grid col-span-full md:grid-col-2 md:grid-reverse mt-2 md:mt-4">
-		<img class="md:max-w-[300px] md:col-start-2 md:order-2 rounded-lg" src="/profile-image.jpg" alt="Profile Image of Leo Ascenzi"></img>
+	<div class="grid col-span-full mt-2 md:mt-4">
+		<SkeletonImage class="md:max-w-[300px] md:col-start-2 md:order-2 rounded-lg" src={profileImage} alt="Profile Image of Leo Ascenzi" width={600} loading="eager"/>
 		<div class="md:col-start-1 mt-4 md:mr-4 md:mt-0">
 			Driven by my love of learning and exploring, I enjoy pursuing new challenges across all aspects of my life. 
 			From programming, to hiking, to cooking, I seek the satisfaction of seeing what I can achieve, and then

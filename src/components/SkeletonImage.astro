@@ -1,0 +1,58 @@
+---
+// <Image> with a pulsing skeleton placeholder that fades out once the image has loaded.
+// `class` is applied to the wrapper (use it for layout, rounding, shadows); everything else goes to <Image>.
+import { Image } from "astro:assets";
+const { class: className = "", src, ...rest } = Astro.props;
+const ratio = `${src.width} / ${src.height}`;
+---
+<div class:list={["skeleton-wrap", className]} style={`aspect-ratio: ${ratio}`}>
+    <Image src={src} {...rest} />
+</div>
+<noscript><style>.skeleton-wrap img { opacity: 1 !important; }</style></noscript>
+
+<style>
+    .skeleton-wrap {
+        position: relative;
+        overflow: hidden;
+        background-color: #e2e8f0;
+    }
+    .skeleton-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+        transform: translateX(-100%);
+        animation: skeleton-shimmer 1.4s infinite;
+    }
+    .skeleton-wrap.loaded::after {
+        display: none;
+    }
+    .skeleton-wrap :global(img) {
+        display: block;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.3s ease-in;
+    }
+    .skeleton-wrap.loaded :global(img) {
+        opacity: 1;
+    }
+    @keyframes skeleton-shimmer {
+        to { transform: translateX(100%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .skeleton-wrap::after { animation: none; }
+        .skeleton-wrap :global(img) { transition: none; }
+    }
+</style>
+
+<script>
+    document.querySelectorAll<HTMLImageElement>(".skeleton-wrap img").forEach((img) => {
+        const done = () => img.closest(".skeleton-wrap")?.classList.add("loaded");
+        if (img.complete) done();
+        else {
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
+        }
+    });
+</script>

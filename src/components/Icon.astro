@@ -1,0 +1,6 @@
+---
+import { icons } from "../data/icons.js";
+const { name, class: className = "", size = "1.33em" } = Astro.props;
+const { viewBox, d } = icons[name];
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} fill="currentColor" width={size} height={size} class={className} aria-hidden="true" focusable="false"><path d={d}/></svg>

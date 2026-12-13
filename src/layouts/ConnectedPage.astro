@@ -8,15 +8,14 @@ const { title } = Astro.props;
 <head>
     <meta charset="utf-8" />
     <meta name="description" content="Leo Ascenzi's Personal Site! Come view his projects, resume, photos and more!"/>
-    <meta name="og:description" content="Leo Ascenzi's Personal Site! Come view his projects, resume, photos and more!"/>
-    <meta name="og:title" content="Leo Ascenzi"/>
-    <meta name="og:type" content="article"/>
-    <meta name="og:image" content="/site-meta-cover-image.png"/>
-    <meta name="og:url" content="https://leoascenzi.com/"/>
+    <meta property="og:description" content="Leo Ascenzi's Personal Site! Come view his projects, resume, photos and more!"/>
+    <meta property="og:title" content="Leo Ascenzi"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:image" content={new URL("/site-meta-cover-image.png", Astro.site)}/>
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}/>
     <link rel="icon" type="image/png" href="/favicon-32x32.png" />
     <meta name="viewport" content="width=device-width" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Roboto&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
     <meta name="generator" content={Astro.generator} />
     <title>Leo Ascenzi</title>
 </head>

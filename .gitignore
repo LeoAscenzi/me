@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # IDE Specific
 .idea
+
+# Vercel build output
+.vercel/

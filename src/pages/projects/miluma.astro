@@ -1,26 +1,30 @@
 ---
+import SkeletonImage from "../../components/SkeletonImage.astro";
 import ProjectHeader from "../../components/projects/ProjectHeader.astro";
+import { workProjectsData } from "../../data/projects_pagedata";
 import ConnectedPage from "../../layouts/ConnectedPage.astro";
 import {react_tag, postgres_tag, springboot_tag} from "../../data/tags.js";
+
+const projectData = workProjectsData["miluma"];
 ---
 <ConnectedPage>
     <div class="grid col-span-full">
         <ProjectHeader title="MiLuma" tags={[react_tag, springboot_tag, postgres_tag]}/>
-        <img src="/project-resources/miluma-cover.png" alt="LUMA image"></img>
+        <SkeletonImage src={projectData.image} alt="LUMA image" />
         <br>
         <div class="grid">
             <div class="pt-2">
             MiLuma is a payment, energy usage, and outage tracking portal for Puerto Rico's energy company, LUMA. It handles
             accounts for millions of residential and commercial users across the island, ensuring they can view and pay
             their bills, and submit various types of inquiries to the support team for help.
-            <div/>
+            </div>
             <div class="pt-2">
             The web application is written in React and paired with a dockerized, microservice based Java Springboot backend 
             and Postgre DB. It also integrates with an external legacy database handed off by the previous power company 
             during the transition. My role in development was to create the email microservice used for various 
             functions across the app. I designed it to support both text and email based 2FA for the login and registration 
             flows, as well as for sending inquiry forms to support representatives and payment confirmations for customers. 
-            <div/>
+            </div>
             <div class="pt-2">
             In tandem with my work on the microservices, I implemented the entire onboarding and login flow making, integrating
             it with the authentication service. I also created reusable Formik based templates to support the many types of
