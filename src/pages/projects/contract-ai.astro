@@ -1,4 +1,5 @@
 ---
+import SkeletonImage from "../../components/SkeletonImage.astro";
 import ProjectHeader from "../../components/projects/ProjectHeader.astro";
 import { workProjectsData } from "../../data/projects_pagedata";
 import ConnectedPage from "../../layouts/ConnectedPage.astro";
@@ -8,7 +9,7 @@ const projectData = workProjectsData["contract-ai"];
 <ConnectedPage>
     <ProjectHeader title="Contract AI" {...projectData}/>
     <div class="grid col-span-full">
-        <img src="/project-resources/contract-ai-cover.png" alt="Contract AI image"></img>
+        <SkeletonImage src={projectData.image} alt="Contract AI image" />
         <br>
         <div class="grid pt-2">
             The Contract-AI project was a website redesign I worked on as a Full Stack Software Engineer at Carimus

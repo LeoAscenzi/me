@@ -1,5 +1,6 @@
 ---
 import ConnectedPage from "../layouts/ConnectedPage.astro";
+import SkeletonImage from "../components/SkeletonImage.astro";
 import {imageData} from "../data/photos_pagedata"
 ---
 
@@ -9,9 +10,9 @@ import {imageData} from "../data/photos_pagedata"
         <br>
         <br>
         <div class="grid gap-6 md:grid-cols-3 md:grid-rows-3">
-            {imageData.map(({imageURL, postLink, alt}) => {
+            {imageData.map(({image, postLink, alt}) => {
                 return (
-                    <div><a href={postLink}><img class="rounded-lg md:rounded-none shadow-lg md:shadow-none" src={imageURL} alt={alt}/></a></div>
+                    <div><a href={postLink}><SkeletonImage class="rounded-lg md:rounded-none shadow-lg md:shadow-none" src={image} alt={alt} widths={[320, 480, 640]} sizes="(min-width: 768px) 256px, 100vw" loading="lazy"/></a></div>
                 )
             })}
         </div>

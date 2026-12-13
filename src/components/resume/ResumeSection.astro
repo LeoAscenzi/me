@@ -1,0 +1,18 @@
+---
+import ResumeInfoBox from "./ResumeInfoBox.astro";
+const { entries } = Astro.props;
+const logos = import.meta.glob("../../assets/logos/*", { eager: true, import: "default" });
+---
+<div class="grid col-span-full my-3">
+    {entries.map(({ frontmatter, compiledContent }) =>
+        <ResumeInfoBox
+            company={frontmatter.company}
+            job_title={frontmatter.job_title}
+            dates={frontmatter.dates}
+            location={frontmatter.location}
+            description={compiledContent()}
+            image={logos[`../../assets/logos/${frontmatter.image}`]}
+            imageLink={frontmatter.imageLink}
+        />
+    )}
+</div>

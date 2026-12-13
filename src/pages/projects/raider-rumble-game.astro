@@ -1,4 +1,5 @@
 ---
+import SkeletonImage from "../../components/SkeletonImage.astro";
 import ProjectHeader from "../../components/projects/ProjectHeader.astro";
 import { personalProjectsData } from "../../data/projects_pagedata";
 import ConnectedPage from "../../layouts/ConnectedPage.astro";
@@ -8,7 +9,7 @@ const projectData = personalProjectsData["raider-rumble-game"];
 <ConnectedPage>
     <ProjectHeader title="Raider Rumble" {...projectData}/>
     <div class="grid col-span-full">
-        <img src={projectData.image} alt="Raider Rumble image"></img>
+        <SkeletonImage src={projectData.image} alt="Raider Rumble image" />
         <br/>
         <div class="pt-2">
             <span text-bold>Raider Rumble</span> is a Super Smash Brothers inspired 2.5D fighting game created as

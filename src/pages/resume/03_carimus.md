@@ -3,7 +3,7 @@ company: 'Carimus'
 job_title: 'Full Stack Software Engineer'
 dates: 'April 2021 - April 2024'
 location: 'Raleigh, NC'
-image: '/project-resources/carimus-icon.png'
+image: 'carimus-icon.png'
 imageLink: 'https://www.carimus.com'
 ---
 **[Raytheon Windchill PLM Project](/projects/raytheon)**
